@@ -63,4 +63,4 @@ c [...]
 s UNSATISFIABLE
 ```
 
-[DIMACS CNF]: ../common/dimacs.md
+[DIMACS CNF]: ../formats/dimacs.md

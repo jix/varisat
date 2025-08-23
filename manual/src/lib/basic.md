@@ -72,8 +72,9 @@ let solution = solver.solve().unwrap();
 assert_eq!(solution, true); // satisfiable
 ```
 
-While the solve method returns a `Result`, in the default configuration it
-cannot fail. This means it is safe to unwrap the result here.
+Although the solve method returns a `Result`, in the default configuration it
+is guaranteed not to fail. Therefore, it is safe to call unwrap here.
+
 
 We might not only be interested in whether the formula is satisfiable, but also
 want to know a satisfying assignment. With the `Solver::model` method, we can
@@ -95,4 +96,4 @@ assert!(model.contains(&!y) || model.contains(&!z));
 ```
 
 
-[dimacs]: (../formats/dimacs.md)
+[dimacs]: ../formats/dimacs.md

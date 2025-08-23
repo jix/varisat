@@ -12,7 +12,7 @@ There are several variations and extensions of the DIMACS CNF format. Varisat
 tries to accept any variation commonly found. Currently no extensions are
 supported.
 
-DIMACS CNF is a textual format. Any line that begins with the character `c` is
+DIMACS CNF is a plain-text format. Any line that begins with the character `c` is
 considered a comment. Some other parsers require comments to start with `c `
 and/or support comments only at the beginning of a file. Varisat supports them
 anywhere in the file.
@@ -34,7 +34,7 @@ and the final zero. Sometimes long clauses use multiple lines. Varisat will
 accept any combination of spaces and newlines as separators, including multiple
 clauses on the same line.
 
-As an example the formula (x ∨ y ∨ ¬z) ∧ (¬y ∨ z) could be encoded as this:
+As an example, the formula (x ∨ y ∨ ¬z) ∧ (¬y ∨ z) could be encoded like this:
 
 ```cnf
 p cnf 3 2
