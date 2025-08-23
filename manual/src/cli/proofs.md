@@ -1,6 +1,6 @@
 # Generating and Checking Proofs
 
-SAT solvers are often used to for problems where correctness is critical. For
+SAT solvers are often used for problems where correctness is critical. For
 this reason SAT solvers are expected to produce proofs of unsatisfiability.
 Such proofs allow us to independently check the solver's result.
 
@@ -26,7 +26,7 @@ Varisat has a built in checker for its own proof format. For the other formats
 see the chapters linked from the overview table. While the proof checker is
 built-in, it shares very little code with the solver. This makes it unlikely
 for the same bug to affect checker and solver. The proof format is not stable
-between version. Thus a proof produced by a sufficiently different
+between versions. Thus a proof produced by a sufficiently different
 version of Varisat will most likely be rejected as invalid.
 
 The builtin proof checker is available using the `--check` subcommand.
@@ -35,10 +35,10 @@ formula and proof file are specified in the same way used for solving, except
 that the proof parameter is required for checking.
 
 If the proof checker is able to successfully verify the proof, it will print
-the line `s VERIFEID`. Otherwise an error will be printed and a non-zero exit
+the line `s VERIFIED`. Otherwise an error will be printed and a non-zero exit
 code returned.
 
-The proof checker also has a a built in command line help that can be accessed
+The proof checker also has a built in command line help that can be accessed
 using `varisat --check --help`.
 
 ## Self Checking

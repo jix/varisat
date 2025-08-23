@@ -15,11 +15,11 @@ and literals. For this Varisat provides the types `Var` and `Lit`.
 A variable is identified by an integer. The convention used for
 input and output of variables follows the [DIMACS CNF][dimacs]
 format and is 1-based. A literal is a variable or a negated variable. In the
-DIMACS format negative literals are represented by negative integers.
+DIMACS format, negated literals are represented by negative integers.
 
 Internally variables are numbered starting with zero. This matches the array
 indexing convention used by Rust. The 0-based number of a variable is called
-index, while the 1-based number is called dimacs. Literals are also represented
+the index, while the 1-based number is called the dimacs. Literals are also represented
 by a non-negative number called the code. A literal's code is the corresponding
 variable's index shifted to the left by one. The least significant bit is set
 if the literal is negative.
@@ -108,7 +108,7 @@ assert_eq!(formula.iter().last().unwrap(), &[!a, !c]);
 
 Often we don't care about the specific indices of variables. In that case,
 instead of manually computing indices, we can dynamically ask for new unused
-variables. This functionality is also also provided by the `ExtendFormula`
+variables. This functionality is also provided by the `ExtendFormula`
 trait.
 
 ```rust
@@ -129,7 +129,7 @@ assert_eq!(formula.var_count(), 15);
 
 ## Parsing and Writing Formulas
 
-Varisat provides routines for parsing and writing Formulas in the [DIMACS
+Varisat provides routines for parsing and writing formulas in the [DIMACS
 CNF][dimacs] format.
 
 ```rust
@@ -154,4 +154,4 @@ assert_eq!(implements_write, b"p cnf 3 3\n1 2 3 0\n-1 -3 0\n2 0\n");
 ```
 
 [cnf]: https://en.wikipedia.org/wiki/Conjunctive_normal_form
-[dimacs]: (../formats/dimacs.md)
+[dimacs]: ../formats/dimacs.md
