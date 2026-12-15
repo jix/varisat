@@ -134,7 +134,7 @@ pub fn enqueue_assumption<'a>(
         mut TmpFlagsP,
         mut TrailP,
         ClauseAllocP,
-        VariablesP,
+        mut VariablesP,
     ),
 ) -> EnqueueAssumption {
     while let Some(&assumption) = ctx
@@ -150,8 +150,13 @@ pub fn enqueue_assumption<'a>(
             Some(true) => {
                 // The next assumption is already implied by other assumptions so we can remove it.
                 let level = ctx.part(TrailP).current_level();
-                let assumptions = ctx.part_mut(AssumptionsP);
-                assumptions.assumptions.swap_remove(level);
+                let (assumptions, mut ctx) = ctx.split_part_mut(AssumptionsP);
+                let removed = assumptions.assumptions.swap_remove(level);
+                // Also forget that it was assumed: it is no longer in the list, and a later
+                // `set_assumptions` only clears the flags of the literals it still holds.
+                ctx.part_mut(VariablesP)
+                    .var_data_solver_mut(removed.var())
+                    .assumed = false;
             }
             None => {
                 ctx.part_mut(TrailP).new_decision_level();
