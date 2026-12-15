@@ -592,6 +592,23 @@ mod tests {
     }
 
     #[test]
+    fn hide_var_after_an_implied_assumption_is_forgotten() {
+        let mut solver = Solver::new();
+
+        let (x, y) = solver.new_lits();
+
+        solver.add_clause(&[!x, y]);
+        solver.assume(&[x, y]);
+        assert!(solver.solve().unwrap());
+
+        // `y` was dropped from the assumption list because `x` implies it.
+        // A new empty assumption set must not leave it marked as assumed.
+        solver.assume(&[]);
+        solver.hide_var(y.var());
+        assert!(solver.solve().unwrap());
+    }
+
+    #[test]
     #[should_panic(expected = "cannot change sampling mode of assumption variable")]
     fn cannot_witness_assumed_vars() {
         let mut solver = Solver::new();
